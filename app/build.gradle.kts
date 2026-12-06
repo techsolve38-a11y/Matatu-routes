@@ -67,6 +67,12 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+    bundle {
+        // Voice announcements switch language independently of the device locale, so every
+        // translation must ship in the base APK rather than in per-language splits.
+        language { enableSplit = false }
+    }
+
     buildFeatures {
         compose = true
         buildConfig = true
@@ -82,6 +88,8 @@ android {
 kotlin {
     compilerOptions {
         jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+        // Hilt @ApplicationContext on constructor params: keep the current (param + property) target.
+        freeCompilerArgs.add("-Xannotation-default-target=param-property")
     }
 }
 

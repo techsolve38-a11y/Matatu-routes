@@ -82,7 +82,11 @@ class SettingsRepository @Inject constructor(
             AlertThreshold(
                 level = level,
                 distanceMeters = prefs[distanceKey(level)] ?: d.distanceMeters,
-                etaSeconds = prefs[etaKey(level)]?.let { if (it == NO_ETA) null else it } ?: d.etaSeconds,
+                etaSeconds = when (val stored = prefs[etaKey(level)]) {
+                    null -> d.etaSeconds // never set: use the recommended default
+                    NO_ETA -> null // explicitly disabled by the user
+                    else -> stored
+                },
                 enabled = prefs[enabledKey(level)] ?: d.enabled,
             )
         }

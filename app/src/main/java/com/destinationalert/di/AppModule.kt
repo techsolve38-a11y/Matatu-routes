@@ -83,4 +83,5 @@ abstract class BindingsModule {
     @Binds abstract fun bindLocationProvider(impl: FusedLocationProvider): LocationProvider
     @Binds abstract fun bindDestinationRepository(impl: RoomDestinationRepository): DestinationRepository
     @Binds abstract fun bindJourneyRepository(impl: RoomJourneyRepository): JourneyRepository
+    @Binds abstract fun bindPlaceSearch(impl: com.destinationalert.maps.GooglePlaceSearch): com.destinationalert.maps.PlaceSearch
 }

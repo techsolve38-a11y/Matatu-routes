@@ -80,6 +80,7 @@ class Announcer @Inject constructor(
                     override fun onStart(utteranceId: String?) = Unit
                     override fun onDone(utteranceId: String?) { if (utteranceId == id && cont.isActive) cont.resume(true) }
                     @Deprecated("Deprecated in Java")
+                    @Suppress("OVERRIDE_DEPRECATION")
                     override fun onError(utteranceId: String?) { if (utteranceId == id && cont.isActive) cont.resume(false) }
                     override fun onError(utteranceId: String?, errorCode: Int) {
                         Log.w(TAG, "TTS error $errorCode")

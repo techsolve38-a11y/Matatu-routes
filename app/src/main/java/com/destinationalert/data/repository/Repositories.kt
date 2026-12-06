@@ -58,7 +58,8 @@ class RoomDestinationRepository @Inject constructor(
                     longitude = destination.point.longitude,
                     address = destination.address ?: existing.address,
                     placeId = destination.placeId ?: existing.placeId,
-                    isSaved = existing.isSaved || destination.isSaved,
+                    // An explicit id means the caller edited this destination; otherwise never un-save a match.
+                    isSaved = if (destination.id != 0L) destination.isSaved else existing.isSaved || destination.isSaved,
                     lastUsedAt = destination.lastUsedAtMillis ?: existing.lastUsedAt,
                 ),
             )
