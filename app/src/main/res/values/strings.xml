@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notification actions -->
+    <string name="action_cancel_journey">Cancel journey</string>
+    <string name="action_complete">I\'ve arrived</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_stop_alarm">Stop alarm</string>
+
+    <!-- Alerts -->
+    <string name="alert_early_title">Approaching your stop</string>
+    <string name="alert_early_body">%1$s is about %2$s away.</string>
+    <string name="alert_prepare_title">Prepare to alight</string>
+    <string name="alert_prepare_body">Get ready — %1$s is about %2$s away.</string>
+    <string name="alert_final_title">Alight now</string>
+    <string name="alert_final_body">You are arriving at %1$s.</string>
+
+    <string name="cd_back">Back</string>
+
+    <!-- Notification channels -->
+    <string name="channel_monitoring">Journey monitoring</string>
+    <string name="channel_monitoring_desc">Ongoing notification while a journey is being monitored.</string>
+    <string name="channel_alerts">Arrival alerts</string>
+    <string name="channel_alerts_desc">Alarms as you approach your destination.</string>
+    <string name="channel_status">Journey status</string>
+    <string name="channel_status_desc">GPS signal warnings and journey recovery messages.</string>
+
+    <!-- Formatting -->
+    <string name="fmt_meters">%1$d m</string>
+    <string name="fmt_km">%1$s km</string>
+    <string name="fmt_feet">%1$d ft</string>
+    <string name="fmt_miles">%1$s mi</string>
+    <string name="fmt_minutes">%1$d min</string>
+    <string name="fmt_hours_minutes">%1$d h %2$d min</string>
+    <string name="fmt_under_minute">under 1 min</string>
+
+    <!-- Monitoring notification -->
+    <string name="notif_starting">your destination</string>
+    <string name="notif_title_monitoring">Heading to %1$s</string>
+    <string name="notif_title_simulated">SIMULATION · %1$s</string>
+    <string name="notif_acquiring">Finding your location…</string>
+    <string name="notif_paused">Monitoring paused</string>
+    <string name="notif_remaining">%1$s to go</string>
+    <string name="notif_eta">about %1$s</string>
+    <string name="notif_signal_lost_short">GPS signal lost — still watching</string>
+    <string name="notif_signal_lost_title">GPS signal lost</string>
+    <string name="notif_signal_lost_body">We cannot see your location near %1$s. Please watch for your stop until the signal returns.</string>
+    <string name="notif_resume_title">Tap to resume your journey</string>
+    <string name="notif_resume_body">Monitoring for %1$s stopped. Open Destination Alert to continue receiving alerts.</string>
+
+    <!-- Sounds -->
+    <string name="preview_destination">Westlands</string>
+    <string name="sound_missing">Missing file (built-in tone will be used)</string>
+    <string name="sound_none">No sound</string>
+    <string name="sound_system_alarm">Phone alarm sound</string>
+    <string name="tone_chime">Chime</string>
+    <string name="tone_classic">Classic beeps</string>
+    <string name="tone_gentle">Gentle</string>
+    <string name="tone_pulse">Urgent pulse</string>
+
+    <!-- Voice announcements -->
+    <string name="spoken_km">%1$s kilometres</string>
+    <string name="spoken_meters">%1$d metres</string>
+    <string name="spoken_miles">%1$s miles</string>
+    <string name="voice_early">Approaching %1$s. About %2$s to go.</string>
+    <string name="voice_prepare">Prepare to alight. %1$s is about %2$s away.</string>
+    <string name="voice_final">Alight now. You are arriving at %1$s.</string>
+    <string name="voice_signal_lost">GPS signal lost near %1$s. Please watch for your stop.</string>
+</resources>
