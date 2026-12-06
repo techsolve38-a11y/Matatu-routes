@@ -1,0 +1,24 @@
+# Local development only. Credentials come from .env (copy .env.example); never commit .env.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: destination_alert
+      POSTGRES_USER: ${POSTGRES_USER:-destination_alert}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U destination_alert"]
+      interval: 5s
+      retries: 10
+  api:
+    build: .
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      DA_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-destination_alert}:${POSTGRES_PASSWORD}@db:5432/destination_alert
+      DA_CREATE_SCHEMA: "true"
+      DA_FIREBASE_PROJECT_ID: ${FIREBASE_PROJECT_ID:-}
+    ports: ["8000:8000"]
+volumes:
+  pgdata:
