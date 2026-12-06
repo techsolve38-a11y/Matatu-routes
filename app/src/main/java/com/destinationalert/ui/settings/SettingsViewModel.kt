@@ -34,6 +34,7 @@ class SettingsViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val settings: SettingsRepository,
     private val journeys: JourneyRepository,
+    private val controller: com.destinationalert.service.JourneyController,
     private val db: AppDatabase,
     private val dispatcher: AlertDispatcher,
     private val announcer: Announcer,
@@ -66,8 +67,10 @@ class SettingsViewModel @Inject constructor(
      * imported-audio references and all preferences. An active journey is cancelled first.
      */
     fun deleteAllData(onDone: () -> Unit) = viewModelScope.launch {
+        // Go through the controller (the single status writer) so the service, alarm, notification
+        // and geofences are all torn down before the tables are wiped.
+        journeys.getActive()?.let { controller.cancel(it.id) }
         dispatcher.stop()
-        journeys.getActive()?.let { journeys.updateStatus(it.id, com.destinationalert.domain.engine.JourneyStatus.CANCELLED, System.currentTimeMillis()) }
         withContext(Dispatchers.IO) {
             db.clearAllTables()
             File(context.filesDir, "recordings").deleteRecursively()
