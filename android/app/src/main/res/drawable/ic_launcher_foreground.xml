@@ -1,0 +1,9 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- A speech bubble with a spark: "your agent" -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M30,34h48a6,6 0 0 1 6,6v24a6,6 0 0 1 -6,6H50l-12,10v-10h-8a6,6 0 0 1 -6,-6V40a6,6 0 0 1 6,-6z" />
+    <path android:fillColor="#0F6E56"
+        android:pathData="M54,40l3.2,8.3 8.8,0.5 -6.8,5.6 2.3,8.6L54,58.2l-7.5,4.8 2.3,-8.6 -6.8,-5.6 8.8,-0.5z" />
+</vector>
